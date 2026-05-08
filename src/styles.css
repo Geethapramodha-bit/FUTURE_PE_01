@@ -168,11 +168,14 @@
 @utility animate-float-up {
   animation: float-up 0.6s ease-out both;
 }
-@utility card-hover {
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-@utility card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--primary) 25%, transparent);
-  border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+
+@layer components {
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--primary) 25%, transparent);
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border));
+  }
 }
