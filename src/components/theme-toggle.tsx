@@ -1,0 +1,22 @@
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
+
+export function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label="Toggle theme"
+      className="transition-transform hover:scale-110"
+    >
+      {theme === "dark" ? (
+        <Sun className="h-4 w-4 animate-in fade-in" />
+      ) : (
+        <Moon className="h-4 w-4 animate-in fade-in" />
+      )}
+    </Button>
+  );
+}
