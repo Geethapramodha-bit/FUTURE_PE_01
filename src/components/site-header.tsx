@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -13,7 +14,7 @@ const nav = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 transition-colors">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 font-semibold">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
@@ -34,10 +35,17 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="hidden md:block">
-          <Button asChild size="sm">
-            <Link to="/contact">Book a Pro</Link>
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
+          <Button asChild variant="ghost" size="sm">
+            <Link to="/login">Sign in</Link>
           </Button>
+          <Button asChild size="sm" className="shadow-sm transition-transform hover:scale-[1.03]">
+            <Link to="/signup">Get started</Link>
+          </Button>
+        </div>
+        <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
         </div>
         <button
           className="inline-flex h-9 w-9 items-center justify-center rounded-md md:hidden"
@@ -62,11 +70,14 @@ export function SiteHeader() {
                 {n.label}
               </Link>
             ))}
-            <Button asChild size="sm" className="mt-2">
-              <Link to="/contact" onClick={() => setOpen(false)}>
-                Book a Pro
-              </Link>
-            </Button>
+            <div className="mt-2 flex flex-col gap-2">
+              <Button asChild variant="outline" size="sm">
+                <Link to="/login" onClick={() => setOpen(false)}>Sign in</Link>
+              </Button>
+              <Button asChild size="sm">
+                <Link to="/signup" onClick={() => setOpen(false)}>Get started</Link>
+              </Button>
+            </div>
           </nav>
         </div>
       )}
