@@ -46,14 +46,14 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-1 md:hidden">
           <ThemeToggle />
+          <button
+            className="inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors hover:bg-accent"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-        <button
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </div>
       {open && (
         <div className="border-t border-border/60 md:hidden">
