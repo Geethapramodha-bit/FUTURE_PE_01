@@ -22,11 +22,15 @@ export const Route = createFileRoute("/signup")({
 
 function SignupPage() {
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => setLoading(false), 1200);
+    setTimeout(() => {
+      setLoading(false);
+      navigate({ to: "/login" });
+    }, 1200);
   };
 
   return (
